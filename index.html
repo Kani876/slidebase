@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SlideBase — 無料パワーポイントテンプレート</title>
+<meta name="description" content="ビジネス・教育・クリエイティブ用の無料パワーポイントテンプレートを配布しています。すぐに使えるプロ品質のデザイン。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F9F8F5;
+    --white: #FFFFFF;
+    --ink: #1A1916;
+    --ink2: #6B6A65;
+    --ink3: #A8A7A2;
+    --accent: #2A5C45;
+    --accent-light: #EAF2EE;
+    --border: rgba(26,25,22,0.1);
+    --radius: 12px;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(249,248,245,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .logo {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .logo span { color: var(--accent); }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav a {
+    font-size: 0.875rem; font-weight: 400;
+    color: var(--ink2); text-decoration: none;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--ink); }
+  .nav-cta {
+    background: var(--ink) !important; color: var(--white) !important;
+    padding: 0.45rem 1.1rem; border-radius: 100px;
+    font-weight: 500 !important;
+    transition: background 0.2s, transform 0.1s !important;
+  }
+  .nav-cta:hover { background: var(--accent) !important; transform: scale(1.03); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 86vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 6rem 5% 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 50% 30%, rgba(42,92,69,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent-light); color: var(--accent);
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em;
+    padding: 0.3rem 0.9rem; border-radius: 100px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.5rem; }
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    max-width: 14ch;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .hero-sub {
+    font-size: clamp(1rem, 1.8vw, 1.15rem);
+    color: var(--ink2); font-weight: 300;
+    max-width: 44ch;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--ink); color: var(--white);
+    padding: 0.8rem 2rem; border-radius: 100px;
+    font-size: 0.95rem; font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+  .btn-ghost {
+    border: 1px solid var(--border); color: var(--ink2);
+    padding: 0.8rem 2rem; border-radius: 100px;
+    font-size: 0.95rem; font-weight: 400;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+  }
+  .btn-ghost:hover { border-color: var(--ink2); color: var(--ink); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 4rem;
+    animation: fadeUp 0.6s 0.4s ease both;
+    flex-wrap: wrap; justify-content: center;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    display: block; font-family: var(--serif);
+    font-size: 1.8rem; color: var(--ink);
+    letter-spacing: -0.03em;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--ink3); }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 5rem 5%; }
+  .section-label {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em;
+    color: var(--ink3); text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    color: var(--ink2); font-size: 1rem; font-weight: 300;
+    max-width: 42ch;
+  }
+
+  /* ── CATEGORIES ── */
+  .categories { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-top: 2.5rem;
+    background: var(--border);
+  }
+  .cat-card {
+    background: var(--white);
+    padding: 1.5rem 1.25rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-decoration: none; color: inherit;
+  }
+  .cat-card:hover { background: var(--accent-light); }
+  .cat-icon { font-size: 1.5rem; margin-bottom: 0.75rem; display: block; }
+  .cat-name { font-weight: 500; font-size: 0.95rem; margin-bottom: 0.25rem; }
+  .cat-count { font-size: 0.8rem; color: var(--ink3); }
+
+  /* ── TEMPLATES ── */
+  .templates { background: var(--bg); }
+  .tpl-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .filter-tabs {
+    display: flex; gap: 0.5rem; flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+  .tab {
+    border: 1px solid var(--border);
+    padding: 0.35rem 1rem;
+    border-radius: 100px; font-size: 0.82rem;
+    cursor: pointer; background: transparent;
+    color: var(--ink2); font-family: var(--sans);
+    transition: all 0.15s;
+  }
+  .tab.active, .tab:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .tpl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+  .tpl-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    text-decoration: none; color: inherit;
+  }
+  .tpl-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(26,25,22,0.08); }
+  .tpl-thumb {
+    aspect-ratio: 16/9;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+    position: relative; overflow: hidden;
+  }
+  .tpl-thumb-inner {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 6px;
+  }
+  .tpl-body { padding: 1rem 1.1rem 1.25rem; }
+  .tpl-tag {
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 0.4rem; display: block;
+  }
+  .tpl-name { font-weight: 500; font-size: 0.95rem; margin-bottom: 0.5rem; }
+  .tpl-meta { display: flex; justify-content: space-between; align-items: center; }
+  .tpl-slides { font-size: 0.78rem; color: var(--ink3); }
+  .tpl-dl-icon {
+    width: 28px; height: 28px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; color: var(--ink2);
+    transition: all 0.15s;
+  }
+  .tpl-card:hover .tpl-dl-icon { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .tpl-badge {
+    position: absolute; top: 8px; left: 8px;
+    background: var(--accent); color: var(--white);
+    font-size: 0.65rem; font-weight: 500; letter-spacing: 0.04em;
+    padding: 2px 8px; border-radius: 100px;
+  }
+
+  /* ── DOWNLOAD PAGE ── */
+  .download-section { background: var(--white); border-top: 1px solid var(--border); }
+  .dl-card {
+    max-width: 640px; margin: 2.5rem auto 0;
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 16px; padding: 2.5rem;
+  }
+  .dl-preview {
+    aspect-ratio: 16/9; border-radius: 10px; margin-bottom: 1.75rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem; background: linear-gradient(135deg, #EAF2EE 0%, #D5E8E0 100%);
+  }
+  .dl-title { font-family: var(--serif); font-size: 1.5rem; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+  .dl-meta { font-size: 0.85rem; color: var(--ink2); margin-bottom: 1.5rem; display: flex; gap: 1.5rem; }
+  .dl-btn {
+    display: flex; align-items: center; gap: 0.6rem;
+    background: var(--ink); color: var(--white);
+    padding: 0.85rem 1.75rem; border-radius: 100px;
+    font-size: 0.95rem; font-weight: 500;
+    text-decoration: none; width: fit-content;
+    transition: background 0.2s, transform 0.15s;
+    border: none; cursor: pointer; font-family: var(--sans);
+  }
+  .dl-btn:hover { background: var(--accent); transform: translateY(-2px); }
+
+  /* ── ABOUT ── */
+  .about { background: var(--ink); color: var(--white); }
+  .about .section-label { color: rgba(255,255,255,0.4); }
+  .about .section-title { color: var(--white); }
+  .about .section-sub { color: rgba(255,255,255,0.55); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3rem; margin-top: 3rem;
+  }
+  .about-feature { }
+  .about-feature-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; margin-bottom: 1rem;
+  }
+  .about-feature h3 { font-weight: 500; margin-bottom: 0.4rem; font-size: 1rem; }
+  .about-feature p { font-size: 0.875rem; color: rgba(255,255,255,0.5); line-height: 1.65; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 5%;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  footer .logo { font-size: 1.1rem; }
+  footer p { font-size: 0.8rem; color: var(--ink3); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(26,25,22,0.5); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center;
+    padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--white); border-radius: 20px;
+    padding: 2rem; max-width: 520px; width: 100%;
+    position: relative; max-height: 90vh; overflow-y: auto;
+    animation: fadeUp 0.25s ease;
+  }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 1px solid var(--border); background: transparent;
+    cursor: pointer; font-size: 1rem; color: var(--ink2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--sans);
+  }
+  .modal-close:hover { background: var(--bg); }
+  .modal-preview {
+    aspect-ratio: 16/9; border-radius: 10px; margin-bottom: 1.25rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+  }
+  .modal h2 { font-family: var(--serif); font-size: 1.4rem; margin-bottom: 0.4rem; letter-spacing: -0.02em; }
+  .modal-meta { font-size: 0.83rem; color: var(--ink2); margin-bottom: 1.25rem; display: flex; gap: 1.25rem; }
+  .modal-desc { font-size: 0.9rem; color: var(--ink2); line-height: 1.65; margin-bottom: 1.5rem; }
+  .ad-placeholder {
+    background: var(--bg); border: 1px dashed var(--border);
+    border-radius: 8px; padding: 1rem; text-align: center;
+    font-size: 0.75rem; color: var(--ink3); margin-bottom: 1.25rem;
+  }
+
+  @media (max-width: 640px) {
+    nav ul { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    h1 { font-size: 2.4rem; }
+    .tpl-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Slide<span>Base</span></a>
+  <ul>
+    <li><a href="#templates">テンプレート</a></li>
+    <li><a href="#about">サイトについて</a></li>
+    <li><a href="#templates" class="nav-cta">無料DL</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-badge">完全無料 · 商用利用OK · 登録不要</div>
+  <h1>使えるスライドを、<em>すぐ</em>に。</h1>
+  <p class="hero-sub">ビジネス・教育・クリエイティブ向けの高品質なパワーポイントテンプレートを無料配布しています。</p>
+  <div class="hero-btns">
+    <a href="#templates" class="btn-primary">テンプレートを見る</a>
+    <a href="#about" class="btn-ghost">サイトについて</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">80+</span><span class="stat-label">テンプレート</span></div>
+    <div class="stat"><span class="stat-num">3</span><span class="stat-label">ジャンル</span></div>
+    <div class="stat"><span class="stat-num">無料</span><span class="stat-label">登録不要</span></div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="section-label">カテゴリ</div>
+  <div class="section-title">目的で選ぶ</div>
+  <div class="cat-grid">
+    <a href="#templates" class="cat-card" onclick="filterTabs('business')">
+      <span class="cat-icon">💼</span>
+      <div class="cat-name">ビジネス・仕事</div>
+      <div class="cat-count">32 テンプレート</div>
+    </a>
+    <a href="#templates" class="cat-card" onclick="filterTabs('education')">
+      <span class="cat-icon">📚</span>
+      <div class="cat-name">教育・学校</div>
+      <div class="cat-count">24 テンプレート</div>
+    </a>
+    <a href="#templates" class="cat-card" onclick="filterTabs('creative')">
+      <span class="cat-icon">🎨</span>
+      <div class="cat-name">クリエイティブ</div>
+      <div class="cat-count">20 テンプレート</div>
+    </a>
+    <a href="#templates" class="cat-card" onclick="filterTabs('all')">
+      <span class="cat-icon">✦</span>
+      <div class="cat-name">すべて見る</div>
+      <div class="cat-count">76 テンプレート</div>
+    </a>
+  </div>
+</section>
+
+<!-- TEMPLATES -->
+<section class="templates" id="templates">
+  <div class="tpl-header">
+    <div>
+      <div class="section-label">テンプレート一覧</div>
+      <div class="section-title">好きなデザインを選んで</div>
+    </div>
+  </div>
+  <div class="filter-tabs">
+    <button class="tab active" onclick="filterTabs('all', this)">すべて</button>
+    <button class="tab" onclick="filterTabs('business', this)">ビジネス</button>
+    <button class="tab" onclick="filterTabs('education', this)">教育</button>
+    <button class="tab" onclick="filterTabs('creative', this)">クリエイティブ</button>
+    <button class="tab" onclick="filterTabs('new', this)">新着</button>
+  </div>
+  <div class="tpl-grid" id="tpl-grid" style="margin-top:1.75rem"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label">About</div>
+  <div class="section-title">SlideBaseについて</div>
+  <p class="section-sub">誰でも・すぐに・無料で使えるスライドテンプレートを届けるために作りました。</p>
+  <div class="about-grid">
+    <div class="about-feature">
+      <div class="about-feature-icon">⚡</div>
+      <h3>すぐダウンロード</h3>
+      <p>アカウント登録不要。ボタンを押すだけで即座にダウンロードできます。</p>
+    </div>
+    <div class="about-feature">
+      <div class="about-feature-icon">✓</div>
+      <h3>商用利用OK</h3>
+      <p>すべてのテンプレートは商用・個人問わず自由に使えます。クレジット表記も不要です。</p>
+    </div>
+    <div class="about-feature">
+      <div class="about-feature-icon">🎯</div>
+      <h3>目的別に厳選</h3>
+      <p>ビジネス・教育・クリエイティブの3ジャンルで、使いやすいものだけを掲載しています。</p>
+    </div>
+    <div class="about-feature">
+      <div class="about-feature-icon">↻</div>
+      <h3>毎月更新</h3>
+      <p>新しいテンプレートを定期的に追加しています。お気に入りを見つけてください。</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="logo">Slide<span>Base</span></a>
+  <p>© 2025 SlideBase · 無料パワーポイントテンプレート配布サイト</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('modal').classList.remove('open')">✕</button>
+    <div class="modal-preview" id="modal-preview"></div>
+    <h2 id="modal-title"></h2>
+    <div class="modal-meta" id="modal-meta"></div>
+    <p class="modal-desc" id="modal-desc"></p>
+    <div class="ad-placeholder">【広告スペース】Google AdSense をここに配置</div>
+    <button class="dl-btn" id="modal-dl-btn">
+      ↓ 無料でダウンロード
+    </button>
+  </div>
+</div>
+
+<script>
+const templates = [
+  { id:1, name:'ビジネス提案書', tag:'business', slides:16, icon:'📊', color:'#EAF2EE', desc:'クリーンなレイアウトのビジネス提案書テンプレート。営業・社内プレゼンに最適。', badge:'人気', new:false },
+  { id:2, name:'議事録スライド', tag:'business', slides:8, icon:'📝', color:'#F0F0ED', desc:'シンプルで見やすい議事録用スライド。会議後にすぐまとめられます。', badge:'', new:true },
+  { id:3, name:'会社紹介', tag:'business', slides:20, icon:'🏢', color:'#EEF2FA', desc:'スタイリッシュな会社紹介スライド。採用・ピッチ・IR資料に。', badge:'', new:false },
+  { id:4, name:'授業スライド', tag:'education', slides:12, icon:'📖', color:'#FFF8EE', desc:'学校の授業やオンライン講座で使いやすいシンプルなテンプレート。', badge:'', new:true },
+  { id:5, name:'研究発表', tag:'education', slides:18, icon:'🔬', color:'#F0EFFF', desc:'大学・学会の研究発表に対応したアカデミックデザイン。', badge:'', new:false },
+  { id:6, name:'ポートフォリオ', tag:'creative', slides:14, icon:'🎨', color:'#FFEEF4', desc:'クリエイター向けの洗練されたポートフォリオスライド。', badge:'新着', new:true },
+  { id:7, name:'ピッチデック', tag:'business', slides:22, icon:'🚀', color:'#EAF2EE', desc:'スタートアップのピッチに最適なテンプレート。投資家向け構成済み。', badge:'', new:false },
+  { id:8, name:'教材スライド', tag:'education', slides:10, icon:'✏️', color:'#FFF8EE', desc:'小学校〜高校で使える明るいデザインの教材テンプレート。', badge:'', new:false },
+  { id:9, name:'イベント告知', tag:'creative', slides:8, icon:'🎉', color:'#F5EEFF', desc:'イベントやワークショップの告知・当日スライドとして使えます。', badge:'', new:true },
+];
+
+let currentFilter = 'all';
+
+function renderTemplates(filter) {
+  const grid = document.getElementById('tpl-grid');
+  const filtered = filter === 'all' ? templates :
+    filter === 'new' ? templates.filter(t => t.new) :
+    templates.filter(t => t.tag === filter);
+  grid.innerHTML = filtered.map(t => `
+    <a class="tpl-card" href="#" onclick="openModal(${t.id}); return false;">
+      <div class="tpl-thumb" style="background:${t.color}">
+        ${t.badge ? `<div class="tpl-badge">${t.badge}</div>` : ''}
+        <div class="tpl-thumb-inner">
+          <span style="font-size:2.5rem">${t.icon}</span>
+          <div style="display:flex;gap:4px">${'▬'.repeat(3).split('').map(()=>`<div style="height:4px;width:28px;background:rgba(26,25,22,0.12);border-radius:2px"></div>`).join('')}</div>
+        </div>
+      </div>
+      <div class="tpl-body">
+        <span class="tpl-tag">${t.tag === 'business' ? 'ビジネス' : t.tag === 'education' ? '教育' : 'クリエイティブ'}</span>
+        <div class="tpl-name">${t.name}</div>
+        <div class="tpl-meta">
+          <span class="tpl-slides">${t.slides} スライド</span>
+          <div class="tpl-dl-icon">↓</div>
+        </div>
+      </div>
+    </a>
+  `).join('');
+}
+
+function filterTabs(filter, btn) {
+  currentFilter = filter;
+  if (btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  renderTemplates(filter);
+  if (btn) document.getElementById('templates').scrollIntoView({ behavior: 'smooth' });
+}
+
+function openModal(id) {
+  const t = templates.find(x => x.id === id);
+  document.getElementById('modal-preview').style.background = t.color;
+  document.getElementById('modal-preview').innerHTML = `<span style="font-size:3rem">${t.icon}</span>`;
+  document.getElementById('modal-title').textContent = t.name;
+  document.getElementById('modal-meta').innerHTML = `<span>${t.tag === 'business' ? 'ビジネス' : t.tag === 'education' ? '教育' : 'クリエイティブ'}</span><span>${t.slides} スライド</span><span>PowerPoint / Keynote対応</span>`;
+  document.getElementById('modal-desc').textContent = t.desc;
+  document.getElementById('modal-dl-btn').onclick = () => {
+    alert('ダウンロードが始まります！\n（実際のファイルをここに設定してください）');
+  };
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal')) {
+    document.getElementById('modal').classList.remove('open');
+  }
+}
+
+renderTemplates('all');
+</script>
+</body>
+</html>
